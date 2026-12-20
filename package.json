@@ -1,0 +1,22 @@
+{
+  "name": "shoplq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shop bán tài khoản game Liên Quân: ví nạp tiền, mua acc tự chọn / random, lịch sử mua, trang admin",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.5.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

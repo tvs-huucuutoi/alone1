@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Shop Acc Liên Quân</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;--bg:#f6f5fb;--card:#fff;--tx:#1b1740;--mut:#6b6890;--pri:#7c3aed;--price:#dc2626;--ok:#059669;--line:#e6e3f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tx);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--pri)}
+.user{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.bal{background:#f0e9ff;color:var(--pri);font-weight:700;padding:6px 12px;border-radius:99px}
+.btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(135deg,var(--pri),#c026d3);color:#fff;font-weight:700;padding:10px 20px;border-radius:12px;font-size:15px;font-family:inherit}
+.btn.sm{padding:7px 14px;font-size:14px}
+.btn.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.hero{background:radial-gradient(circle at 85% 0%,#e9d8ff 0,transparent 55%),linear-gradient(135deg,#f3eeff,#fff);border:1px solid var(--line);border-radius:20px;padding:36px 24px;margin:8px 0 24px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,40px);line-height:1.2}
+.hero h1 em{font-style:normal;color:var(--pri)}
+.hero p{color:var(--mut);margin:0 0 18px;max-width:520px}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.trust span{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:13px}
+h2{font-size:22px;margin:28px 0 12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{background:#fff;color:var(--tx);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:14px;font-family:inherit}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+select,input{background:#fff;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;width:100%}
+select{width:auto;margin-left:auto;padding:8px 10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.acc:hover{transform:translateY(-4px);box-shadow:0 10px 24px #7c3aed22}
+.thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:54px;position:relative}
+.rank{position:absolute;top:10px;left:10px;background:#fff;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;color:var(--pri)}
+.tag{position:absolute;top:10px;right:10px;background:#ef4444;color:#fff;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.body{padding:14px}
+.body h3{margin:0 0 6px;font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.meta span{background:var(--bg);border-radius:8px;padding:3px 8px;font-size:12px;color:var(--mut)}
+.row{display:flex;align-items:center;justify-content:space-between}
+.price{font-size:20px;font-weight:800;color:var(--price)}
+.empty{display:none;color:var(--mut);padding:24px;text-align:center}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:32px 0}
+.ov{position:fixed;inset:0;background:#1b174099;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov.show{display:flex}
+.modal{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:400px;max-height:90vh;overflow:auto;position:relative}
+.modal h3{margin:0 0 4px;font-size:20px}
+.modal .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:24px;cursor:pointer;color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs .chip{flex:1;text-align:center}
+.f{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.amts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.amts .chip{border-radius:12px;padding:10px}
+.qr{border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;font-size:14px;color:var(--mut);margin-bottom:14px}
+.qr b{color:var(--tx)}
+.msg{background:#fef3c7;color:#92400e;border-radius:10px;padding:8px 12px;font-size:14px;margin-bottom:12px;display:none}
+.msg.err{background:#fee2e2;color:#991b1b}.msg.ok{background:#d1fae5;color:#065f46}
+.btn.full{width:100%}
+.mtabs{display:flex;gap:8px;margin:0 0 6px;flex-wrap:wrap}
+.mt{flex:1;min-width:150px;max-width:280px;background:#fff;color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;font-size:16px;font-weight:700;font-family:inherit}
+.mt.on{background:linear-gradient(135deg,var(--pri),#c026d3);border-color:var(--pri);color:#fff}
+.rsub{color:var(--mut);margin:-4px 0 14px;font-size:14px}
+.hi{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.hi b{display:block}
+.hi small{color:var(--mut)}
+.cred{background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;word-break:break-all}
+.cred code{font-family:ui-monospace,Menlo,monospace}
+.bk{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bk>span{color:var(--mut)}
+.bk .chip,.cred .chip{padding:3px 10px;font-size:12px}
+.acts2{display:flex;gap:8px;margin-top:14px}
+.acts2 .btn{flex:1}
+.lim{font-size:13px;color:var(--mut);margin:6px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">⚔️ Shop<span>LQ</span></div>
+<div class="user" id="userbar"></div>
+</header>
+
+<section class="hero">
+<h1>Acc Liên Quân <em>uy tín</em>,<br>giao ngay sau khi thanh toán</h1>
+<p>Đăng ký tài khoản, nạp tiền vào ví và mua acc chỉ trong vài giây. Nhận thông tin ngay sau khi mua.</p>
+<button class="btn" id="cta">Đăng ký ngay</button>
+<div class="trust"><span>🛡️ Bảo hành 7 ngày</span><span>⚡ Giao tự động 24/7</span><span>🔒 Đổi thông tin khi giao</span></div>
+</section>
+
+<div class="mtabs" id="mtabs"><button class="mt on" data-m="pick">🎯 Tài khoản tự chọn</button><button class="mt" data-m="rand">🎲 Tài khoản random</button></div>
+<div id="pickSec">
+<h2 id="acc">Tài khoản tự chọn</h2>
+<p class="rsub">Xem chi tiết và chọn đúng tài khoản bạn thích.</p>
+<div class="filters" id="filters">
+<select id="sort"><option value="0">Sắp xếp: Mặc định</option><option value="1">Giá thấp đến cao</option><option value="2">Giá cao đến thấp</option></select>
+</div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">Chưa có tài khoản phù hợp bộ lọc này.</div>
+</div>
+<div id="randSec" style="display:none">
+<h2>Tài khoản random</h2>
+<p class="rsub">Chọn mức giá, hệ thống giao ngẫu nhiên một tài khoản trong mức đó. Bạn không chọn được tài khoản cụ thể.</p>
+<div class="grid" id="rgrid"></div>
+</div>
+
+<footer>© ShopLQ</footer>
+</div>
+
+<div class="ov" id="authOv"><div class="modal">
+<button class="x" data-close>&times;</button>
+<h3>Chào mừng đến ShopLQ</h3>
+<p class="sub" id="authSub">Đăng nhập hoặc đăng ký để nạp tiền và mua tài khoản.</p>
+<div class="tabs"><button class="chip on" data-tab="login">Đăng nhập</button><button class="chip" data-tab="reg">Đăng ký</button></div>
+<div class="msg" id="authMsg"></div>
+<div class="f">
+<input id="u" placeholder="Tên đăng nhập" autocomplete="off">
+<input id="p" type="password" placeholder="Mật khẩu (từ 6 ký tự)">
+<input id="p2" type="password" placeholder="Nhập lại mật khẩu" style="display:none">
+</div>
+<button class="btn full" id="authGo">Đăng nhập</button>
+</div></div>
+
+<div class="ov" id="topOv"><div class="modal">
+<button class="x" data-close>&times;</button>
+<h3>Nạp tiền vào ví</h3>
+<p class="sub" id="topSub">Chọn số tiền muốn nạp.</p>
+<div class="msg" id="topMsg"></div>
+<div id="topS1"><label>Số tiền muốn nạp (đ)</label><input id="topIn" type="number" min="10000" max="5000000" step="1000" placeholder="Nhập số tiền"><p class="lim">Tối thiểu 10.000đ, tối đa 5.000.000đ mỗi lần nạp.</p><div class="amts" id="amts"></div><button class="btn full" id="topNext">Tiếp tục</button></div>
+<div id="topS2" style="display:none">
+<p class="sub">Chuyển khoản đúng số tiền và nội dung bên dưới để được cộng tiền.</p>
+<div class="bk"><span>Ngân hàng</span><b id="bBank"></b></div>
+<div class="bk"><span>Số tài khoản</span><b><span id="bNum"></span> <button class="chip" id="bNumC" data-c="">Sao chép</button></b></div>
+<div class="bk"><span>Chủ tài khoản</span><b id="bHolder"></b></div>
+<div class="bk"><span>Số tiền</span><b><span id="bAmt" style="color:var(--price)"></span> <button class="chip" id="bAmtC" data-c="">Sao chép</button></b></div>
+<div class="bk"><span>Nội dung</span><b><span id="bMemo"></span> <button class="chip" id="bMemoC" data-c="">Sao chép</button></b></div>
+<div class="acts2"><button class="btn ghost" id="topBack">Quay lại</button><button class="btn" id="topDone">Tôi đã chuyển, kiểm tra</button></div>
+</div>
+
+</div></div>
+
+<div class="ov" id="hisOv"><div class="modal">
+<button class="x" data-close>&times;</button>
+<h3>Lịch sử mua hàng</h3>
+<p class="sub">Tài khoản và mật khẩu của các acc bạn đã mua.</p>
+<div id="hisList"></div>
+</div></div>
+
+<div class="ov" id="buyOv"><div class="modal">
+<button class="x" data-close>&times;</button>
+<h3 id="buyT">Xác nhận mua</h3>
+<p class="sub" id="buySub"></p>
+<div id="buyImgs"></div>
+<div class="msg ok" id="buyMsg"></div>
+<button class="btn full" id="buyGo">Xác nhận mua</button>
+<button class="btn ghost full" id="buyHis" style="display:none;margin-top:8px">Xem lịch sử mua hàng</button>
+</div></div>
+
+<script>
+var S={me:null,accs:[],tiers:[],cfg:null},cur="all",tab="login",pending=null,topAmt=0,poll=null;
+var $=function(i){return document.getElementById(i)};
+function fmt(v){return Number(v).toLocaleString("vi-VN")+"đ"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function show(i){$(i).classList.add("show")}
+function hide(i){$(i).classList.remove("show")}
+function msg(id,t,cls){var m=$(id);m.textContent=t;m.className="msg "+(cls||"");m.style.display=t?"block":"none"}
+function api(p,body,method){
+var o={credentials:"same-origin",method:method||(body?"POST":"GET"),headers:{}};
+if(body){o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body)}
+return fetch(p,o).then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+if(!r.ok){var e=new Error(j.error||"Có lỗi xảy ra, vui lòng thử lại.");e.status=r.status;throw e}return j})})}
+function copy(t,b){var old=b.textContent;function done(x){b.textContent=x;setTimeout(function(){b.textContent=old},1300)}
+try{navigator.clipboard.writeText(t).then(function(){done("Đã chép")},function(){done("Bôi đen để chép")})}catch(e){done("Bôi đen để chép")}}
+
+/* ---------- Tài khoản người dùng ---------- */
+function bar(){
+var b=$("userbar");
+if(!S.me){b.innerHTML='<button class="btn ghost sm" id="bLogin">Đăng nhập</button><button class="btn sm" id="bReg">Đăng ký</button>';
+$("bLogin").onclick=function(){openAuth("login")};$("bReg").onclick=function(){openAuth("reg")};$("cta").textContent="Đăng ký ngay"}
+else{b.innerHTML='<span>Xin chào, <b></b></span><span class="bal">Số dư: '+fmt(S.me.balance)+'</span><button class="btn ghost sm" id="bHis">Lịch sử mua</button><button class="btn sm" id="bTop">Nạp tiền</button><button class="btn ghost sm" id="bOut">Thoát</button>';
+b.querySelector("b").textContent=S.me.username;
+$("bTop").onclick=function(){openTop()};$("bHis").onclick=function(){openHis()};
+$("bOut").onclick=function(){api("/api/logout",{}).then(function(){S.me=null;bar()})};$("cta").textContent="Nạp tiền ngay"}}
+$("cta").onclick=function(){S.me?openTop():openAuth("reg")};
+function setTab(t){tab=t;
+document.querySelectorAll("[data-tab]").forEach(function(c){c.classList.toggle("on",c.dataset.tab===t)});
+$("p2").style.display=t==="reg"?"block":"none";$("authGo").textContent=t==="reg"?"Tạo tài khoản":"Đăng nhập";msg("authMsg","")}
+function openAuth(t,note){setTab(t);$("authSub").textContent=note||"Đăng nhập hoặc đăng ký để nạp tiền và mua tài khoản.";show("authOv")}
+document.querySelectorAll("[data-tab]").forEach(function(c){c.onclick=function(){setTab(c.dataset.tab)}});
+document.querySelectorAll("[data-close]").forEach(function(c){c.onclick=function(){c.closest(".ov").classList.remove("show")}});
+$("authGo").onclick=function(){
+var u=$("u").value.trim(),p=$("p").value;
+if(tab==="reg"&&p!==$("p2").value){msg("authMsg","Mật khẩu nhập lại chưa khớp.","err");return}
+api(tab==="reg"?"/api/register":"/api/login",{username:u,password:p}).then(function(me){
+S.me=me;$("p").value="";$("p2").value="";hide("authOv");bar();
+if(pending){var a=pending;pending=null;tryBuy(a)}}).catch(function(e){msg("authMsg",e.message,"err")})};
+
+/* ---------- Danh sách acc tự chọn ---------- */
+function loadAccs(){return api("/api/accounts").then(function(l){S.accs=l;renderFilters();render()})}
+function renderFilters(){
+document.querySelectorAll("#filters .chip").forEach(function(c){c.remove()});
+var ranks=[];S.accs.forEach(function(a){if(a.rank&&ranks.indexOf(a.rank)<0)ranks.push(a.rank)});
+if(cur!=="all"&&ranks.indexOf(cur)<0)cur="all";
+$("sort").insertAdjacentHTML("beforebegin",["all"].concat(ranks).map(function(r){return '<button class="chip'+(cur===r?' on':'')+'" data-r="'+esc(r)+'">'+(r==="all"?"Tất cả":esc(r))+'</button>'}).join(""))}
+function render(){
+var list=S.accs.filter(function(d){return cur==="all"||d.rank===cur}),o=$("sort").value;
+if(o==="1")list.sort(function(a,b){return a.price-b.price});
+if(o==="2")list.sort(function(a,b){return b.price-a.price});
+$("grid").innerHTML=list.map(function(d){
+var bg=d.images[0]?'background:#eee url(&quot;/uploads/'+encodeURIComponent(d.images[0])+'&quot;) center/cover':'background:linear-gradient(135deg,#7c3aed,#db2777)';
+return '<div class="acc"><div class="thumb" style="'+bg+'"><span class="rank">'+esc(d.rank||"Acc")+'</span>'+(d.images[0]?'':'⚔️')+'</div><div class="body"><h3>'+esc(d.name)+'</h3><div class="meta"><span>'+d.heroes+' tướng</span><span>'+d.skins+' trang phục</span></div><div class="row"><span class="price">'+fmt(d.price)+'</span><button class="btn sm" data-id="'+d.id+'">Mua ngay</button></div></div></div>'}).join("");
+$("empty").style.display=list.length?"none":"block"}
+$("grid").onclick=function(e){var b=e.target.closest("[data-id]");if(!b)return;
+var a=S.accs.filter(function(d){return d.id===+b.dataset.id})[0];
+tryBuy({kind:"pick",id:a.id,name:a.name,price:a.price,info:a.info,images:a.images})};
+$("filters").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.dataset.r;renderFilters();render()});
+$("sort").addEventListener("change",render);
+
+/* ---------- Random ---------- */
+var EM=["🎁","🎲","💫","👑"];
+function loadTiers(){return api("/api/random").then(function(l){S.tiers=l;
+$("rgrid").innerHTML=l.map(function(t,i){
+return '<div class="acc"><div class="thumb" style="background:linear-gradient(135deg,#7c3aed,#db2777)"><span class="rank">Mở ngẫu nhiên</span>'+EM[i%4]+'</div><div class="body"><h3>'+esc(t.name)+'</h3><div class="meta">'+t.info.split("|").map(function(x){return '<span>'+esc(x)+'</span>'}).join("")+'</div><div class="row"><span class="price">'+fmt(t.price)+'</span>'+(t.stock?'<button class="btn sm" data-ri="'+t.id+'">Mở random</button>':'<button class="btn sm ghost" disabled>Hết hàng</button>')+'</div></div></div>'}).join("")})}
+$("rgrid").onclick=function(e){var b=e.target.closest("[data-ri]");if(!b)return;
+var t=S.tiers.filter(function(x){return x.id===+b.dataset.ri})[0];
+tryBuy({kind:"rand",id:t.id,name:t.name,price:t.price,info:"",images:[]})};
+document.querySelectorAll(".mt").forEach(function(b){b.onclick=function(){
+document.querySelectorAll(".mt").forEach(function(c){c.classList.toggle("on",c===b)});
+$("pickSec").style.display=b.dataset.m==="pick"?"block":"none";
+$("randSec").style.display=b.dataset.m==="rand"?"block":"none"}});
+
+/* ---------- Mua hàng ---------- */
+function tryBuy(a){
+if(!S.me){pending=a;openAuth("login","Bạn cần đăng nhập hoặc đăng ký trước khi mua.");return}
+if(S.me.balance<a.price){pending=a;openTop("Số dư chưa đủ để mua "+a.name+" ("+fmt(a.price)+"). Hãy nạp thêm.");return}
+$("buyT").textContent="Xác nhận mua";
+$("buySub").textContent=a.name+" - "+fmt(a.price)+". Số dư sau khi mua: "+fmt(S.me.balance-a.price);
+$("buyImgs").innerHTML=(a.info?'<p style="font-size:14px;margin:0 0 8px">'+esc(a.info)+'</p>':'')+a.images.map(function(f){var u="/uploads/"+encodeURIComponent(f);return '<a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="Ảnh demo" style="width:72px;height:72px;object-fit:cover;border-radius:8px;margin:0 6px 6px 0;border:1px solid var(--line)"></a>'}).join("");
+msg("buyMsg","");$("buyGo").style.display="block";$("buyGo").disabled=false;$("buyHis").style.display="none";
+$("buyGo").onclick=function(){
+$("buyGo").disabled=true;
+api(a.kind==="rand"?"/api/buy-random":"/api/buy",a.kind==="rand"?{tierId:a.id}:{accountId:a.id}).then(function(r){
+S.me.balance=r.balance;bar();loadAccs();loadTiers();
+$("buyT").textContent="Mua thành công";$("buySub").textContent="";$("buyImgs").innerHTML="";$("buyGo").style.display="none";
+msg("buyMsg",(r.result?"Bạn nhận được: "+r.result+". ":"")+"Xem tài khoản và mật khẩu tại Lịch sử mua hàng.","ok");$("buyHis").style.display="block"
+}).catch(function(e){
+$("buyGo").disabled=false;
+if(e.status===401){hide("buyOv");S.me=null;bar();pending=a;openAuth("login","Phiên đăng nhập đã hết, vui lòng đăng nhập lại.");return}
+msg("buyMsg",e.message,"err");loadAccs();loadTiers()})};
+show("buyOv")}
+$("buyHis").onclick=function(){hide("buyOv");openHis()};
+
+/* ---------- Lịch sử mua ---------- */
+var H=[];
+function openHis(){
+$("hisList").innerHTML='<div class="empty" style="display:block">Đang tải...</div>';show("hisOv");
+api("/api/orders").then(function(h){H=h;
+$("hisList").innerHTML=h.length?h.map(function(x,i){return '<div class="hi"><b>'+esc(x.name)+'</b><small>Mã đơn '+x.id+' · '+new Date(x.time.replace(" ","T")+"Z").toLocaleString("vi-VN")+' · '+fmt(x.price)+'</small>'+(x.result?'<div style="margin-top:6px;font-size:14px">Bạn nhận được: '+esc(x.result)+'</div>':'')+'<div class="cred"><span>Tài khoản: <code>'+esc(x.gameUser)+'</code></span><button class="chip" data-c="'+i+'u">Sao chép</button></div><div class="cred"><span>Mật khẩu: <code id="pw'+i+'">••••••••</code></span><span><button class="chip" data-s="'+i+'">Hiện</button> <button class="chip" data-c="'+i+'p">Sao chép</button></span></div></div>'}).join(""):'<div class="empty" style="display:block">Bạn chưa mua tài khoản nào.</div>'
+}).catch(function(e){$("hisList").innerHTML='<div class="empty" style="display:block">'+esc(e.message)+'</div>'})}
+$("hisList").onclick=function(e){
+var s=e.target.closest("[data-s]");
+if(s){var i=+s.dataset.s,on=s.textContent==="Hiện";$("pw"+i).textContent=on?H[i].gamePass:"••••••••";s.textContent=on?"Ẩn":"Hiện";return}
+var c=e.target.closest("[data-c]");if(c){var k=parseInt(c.dataset.c,10);copy(c.dataset.c.slice(-1)==="u"?H[k].gameUser:H[k].gamePass,c)}};
+
+/* ---------- Nạp tiền ---------- */
+function stopPoll(){if(poll){clearInterval(poll);poll=null}}
+function openTop(note){
+stopPoll();topAmt=0;$("topSub").textContent=note||"Nhập hoặc chọn số tiền muốn nạp.";msg("topMsg","");
+$("topIn").value="";$("topS1").style.display="block";$("topS2").style.display="none";
+$("amts").innerHTML=[50000,100000,200000,500000,1000000,2000000].map(function(v){return '<button class="chip" data-v="'+v+'">'+fmt(v)+'</button>'}).join("");
+show("topOv")}
+$("amts").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;
+document.querySelectorAll("#amts .chip").forEach(function(c){c.classList.remove("on")});
+b.classList.add("on");$("topIn").value=b.dataset.v};
+$("topNext").onclick=function(){
+var v=parseInt($("topIn").value,10);
+if(!v||v<10000||v>5000000){msg("topMsg","Số tiền nạp tối thiểu 10.000đ và tối đa 5.000.000đ.","err");return}
+api("/api/topup",{amount:v}).then(function(r){
+topAmt=r.amount;msg("topMsg","");
+$("bAmt").textContent=fmt(r.amount);$("bAmtC").dataset.c=String(r.amount);
+$("bMemo").textContent=r.code;$("bMemoC").dataset.c=r.code;
+$("bBank").textContent=r.bank.bank;$("bNum").textContent=r.bank.number;$("bNumC").dataset.c=r.bank.number;$("bHolder").textContent=r.bank.holder;
+$("topSub").textContent="Thông tin chuyển khoản của shop.";
+$("topS1").style.display="none";$("topS2").style.display="block";
+var start=S.me.balance;stopPoll();
+poll=setInterval(function(){
+if(!$("topOv").classList.contains("show")){stopPoll();return}
+checkBal(start,false)},5000)
+}).catch(function(e){msg("topMsg",e.message,"err")})};
+function checkBal(start,manual){
+api("/api/me").then(function(me){
+if(me.balance>start){stopPoll();S.me=me;bar();$("topS2").style.display="none";$("topS1").style.display="block";$("topIn").value="";
+msg("topMsg","Đã cộng tiền, số dư hiện tại: "+fmt(me.balance),"ok");
+if(pending){var a=pending;pending=null;setTimeout(function(){hide("topOv");tryBuy(a)},1200)}}
+else if(manual)msg("topMsg","Chưa nhận được tiền. Thường mất 1-2 phút sau khi chuyển khoản, bạn thử lại sau nhé.","err")
+}).catch(function(){})}
+$("topDone").onclick=function(){checkBal(S.me.balance,true)};
+$("topBack").onclick=function(){stopPoll();$("topS2").style.display="none";$("topS1").style.display="block"};
+$("topS2").onclick=function(e){var c=e.target.closest("[data-c]");if(c)copy(c.dataset.c,c)};
+
+/* ---------- Khởi động ---------- */
+api("/api/me").then(function(me){S.me=me}).catch(function(){}).then(function(){bar()});
+loadAccs();loadTiers();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: shoplq
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENC_KEY
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        sync: false
+      - key: BANK_NAME
+        sync: false
+      - key: BANK_NUMBER
+        sync: false
+      - key: BANK_HOLDER
+        sync: false
